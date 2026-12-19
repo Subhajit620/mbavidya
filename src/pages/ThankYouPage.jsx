@@ -48,9 +48,21 @@ export default function ThankYouPage() {
       returnLabel: 'IIBS Page',
       programTitle: `IIBS Bengaluru MBA / PGDM (${admissionCycle})`,
       stats: [
-        { value: '₹62 LPA', label: 'Highest Package Peak' },
-        { value: '₹11.2 LPA', label: 'Top Average CTC Tier' },
-        { value: '250+', label: 'Recruiting Partners' }
+        { value: '₹58 LPA', label: 'Highest MBA Package' },
+        { value: '₹11.9 LPA', label: 'Average CTC Package' },
+        { value: '100%', label: 'Placement Assistance' }
+      ],
+      whatsappNum: whatsappClean || '919051772900',
+      phoneDisplay: settings?.primaryPhone || '+91 90517 72900'
+    },
+    'iqcity-united': {
+      returnPath: '/iqcity-united',
+      returnLabel: 'IQ City UWSB Page',
+      programTitle: `IQ City UWSB Kolkata MBA (${admissionCycle})`,
+      stats: [
+        { value: '#3 WB', label: 'Times B-School 2026' },
+        { value: '₹16.42 LPA', label: 'Highest Package' },
+        { value: '₹6.85 LPA', label: 'Average CTC' }
       ],
       whatsappNum: whatsappClean || '919051772900',
       phoneDisplay: settings?.primaryPhone || '+91 90517 72900'

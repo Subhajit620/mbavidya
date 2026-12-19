@@ -406,11 +406,11 @@ export function BusinessGrowthChart() {
   const [replayKey, setReplayKey] = useState(0);
 
   const bars = [
-    { year: '2022', avg: '₹8.1L', growth: 'Baseline', peak: '₹44 LPA', height: 64, x: 36, dotY: 104 },
-    { year: '2023', avg: '₹8.9L', growth: '+9.9% YoY', peak: '₹48 LPA', height: 82, x: 108, dotY: 86 },
-    { year: '2024', avg: '₹9.6L', growth: '+7.9% YoY', peak: '₹54 LPA', height: 100, x: 180, dotY: 68 },
-    { year: '2025', avg: '₹10.4L', growth: '+8.3% YoY', peak: '₹59.9 LPA', height: 118, x: 252, dotY: 50 },
-    { year: '2026', avg: '₹11.2L', growth: '+7.7% YoY', peak: '₹62 LPA', height: 136, x: 324, dotY: 32 }
+    { year: '2022', avg: '₹8.4L', growth: 'Baseline', peak: '₹48 LPA', height: 64, x: 36, dotY: 104 },
+    { year: '2023', avg: '₹9.2L', growth: '+9.5% YoY', peak: '₹54 LPA', height: 82, x: 108, dotY: 86 },
+    { year: '2024', avg: '₹10.1L', growth: '+9.8% YoY', peak: '₹58 LPA', height: 100, x: 180, dotY: 68 },
+    { year: '2025', avg: '₹11.0L', growth: '+8.9% YoY', peak: '₹62 LPA', height: 118, x: 252, dotY: 50 },
+    { year: '2026', avg: '₹11.9L', growth: '+8.2% YoY', peak: '₹72 LPA', height: 136, x: 324, dotY: 32 }
   ];
 
   const activeBar = bars[activeIdx] || bars[4];
@@ -427,7 +427,7 @@ export function BusinessGrowthChart() {
             Verified Placement Trajectory
           </p>
           <h4 className="text-base sm:text-lg font-bold text-white leading-snug">
-            Average CTC Growth <span className="text-[#DCE8FF]/80 font-semibold text-xs sm:text-sm">(₹9.5–11.2 LPA)</span>
+            Average CTC Growth <span className="text-[#DCE8FF]/80 font-semibold text-xs sm:text-sm">(Up to ₹11.9 LPA)</span>
           </h4>
         </div>
 

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -44,36 +44,36 @@ const CURRENT_YEAR = new Date().getFullYear();
 
 const KEY_HIGHLIGHTS = [
   {
-    target: 62,
+    target: 58,
     prefix: '₹',
     suffix: ' LPA',
     decimals: 0,
-    label: 'Highest Package Peak',
-    sub: 'Global & Domestic Offers'
+    label: 'Highest Package',
+    sub: 'MBA ₹58 LPA • PGDM up to ₹72 LPA'
   },
   {
-    target: 11.2,
+    target: 11.9,
     prefix: '₹',
     suffix: ' LPA',
     decimals: 1,
-    label: 'Top Average CTC Tier',
-    sub: 'Consistent ₹9.5–11.2L Range'
+    label: 'Average CTC Package',
+    sub: 'Consistent Industry-Leading ROI'
   },
   {
-    target: 250,
+    target: 3000,
     prefix: '',
     suffix: '+',
     decimals: 0,
-    label: 'Recruiting Partners',
-    sub: 'Fortune 500 & Leading Firms'
+    label: 'Placement Drives & Offers',
+    sub: '430+ Corporate Recruiters'
   },
   {
-    target: 15000,
+    target: 100,
     prefix: '',
-    suffix: '+',
+    suffix: '%',
     decimals: 0,
-    label: 'Global Alumni Network',
-    sub: 'Leaders Across Industries'
+    label: 'Placement Assistance',
+    sub: 'Day-One Corporate Readiness'
   }
 ];
 
@@ -82,32 +82,32 @@ const FLAGSHIP_PROGRAMS = [
     badge: 'AICTE Approved • NBA Accredited • AIU MBA Equivalent',
     mobileBadge: 'AICTE • NBA • AIU MBA Eq.',
     shortCta: 'PGDM',
-    title: 'PGDM (Prime / NextGen)',
-    duration: '2 Years Full-Time • Autonomous',
+    title: 'PGDM (Global / Prime)',
+    duration: '2 Years Full-Time • NBA Accredited • AIU Equivalent',
     image: '/assets/pgdm/flagship_fulltime_pgdm.jpg',
     programValue: 'PGDM — AICTE & NBA Accredited (Global Track)',
     summary:
-      'Industry-governed autonomous program with AIU MBA equivalence (eligible for Ph.D. & global roles), dual specializations, international immersion options, and enterprise analytics certifications.',
+      'AICTE-approved, NBA-accredited autonomous PGDM certified by AIU as equivalent to an MBA degree — featuring dual specializations, global immersion, and Day-One placement preparation.',
     highlights: [
       'NBA Accredited & AIU Equivalent to MBA',
-      'Dual Specialization + Value-Added Certifications',
-      'Live Corporate Projects & Global Study Tour Option'
+      'Average CTC ₹11.9 LPA • Top Offers up to ₹72 LPA',
+      'Dual Specialization + 430+ Recruiting Partners'
     ]
   },
   {
-    badge: 'Bengaluru City University (BCU) • UGC Recognized',
-    mobileBadge: 'Bengaluru City Univ. • UGC',
-    shortCta: 'MBA',
-    title: 'MBA (Dual Specialization)',
-    duration: '2 Years Full-Time • University Degree',
+    badge: 'Bengaluru City University (BCU) • NAAC “A” (3.2 CGPA)',
+    mobileBadge: 'BCU Affiliated • NAAC “A”',
+    shortCta: 'MBA Prime',
+    title: 'MBA Prime (Batch 2027-29)',
+    duration: '2 Years Full-Time • Highest ₹58 LPA • Rated A+++',
     image: '/assets/banner/mba-course-lecture.jpg',
     programValue: 'MBA — Bangalore City University (Dual Specialization)',
     summary:
-      'Prestigious university-affiliated Master of Business Administration degree combining academic depth, case-method pedagogy, and Bengaluru’s corporate mentorship ecosystem.',
+      'Flagship Bengaluru City University (BCU) affiliated MBA Prime degree rated A+++ (equivalent to Baby IIMs), combining NAAC “A” Grade (CGPA 3.2/4.0) rigor with corporate leadership mentoring.',
     highlights: [
-      'Affiliated to Bengaluru City University (BCU)',
-      'NAAC “A” Grade Accredited Institution',
-      '100% Placement Support with 250+ Recruiters'
+      'Affiliated to Bengaluru City University (BCU) • UGC',
+      'Highest Package ₹58 LPA • Average ₹11.9 LPA Tier',
+      '100% Placement Assistance from Day One'
     ]
   }
 ];
@@ -212,26 +212,36 @@ const SPECIALIZATIONS = [
   }
 ];
 
+const OFFICIAL_ACCREDITATIONS = [
+  { code: 'NAAC “A”', title: 'NAAC Accredited', sub: '3.2 / 4.0 CGPA' },
+  { code: 'NBA', title: 'NBA Accredited', sub: 'National Board' },
+  { code: 'AICTE', title: 'AICTE Approved', sub: 'Govt. of India' },
+  { code: 'AIU', title: 'AIU Equivalent', sub: 'PGDM = MBA' },
+  { code: 'BCU', title: 'Bengaluru City Univ.', sub: 'MBA Affiliation' },
+  { code: 'AIMA', title: 'AIMA Member', sub: 'Management Assoc.' },
+  { code: 'AACSB', title: 'AACSB Alliance', sub: 'Global Member' }
+];
+
 const CAMPUS_GALLERY = [
   {
-    src: '/assets/banner/campus-life.jpg',
-    title: 'Vibrant Student Life & Clubs',
-    category: 'Campus Culture'
+    src: '/assets/iibs-official/onam.jpeg',
+    title: 'Onam & Cultural Celebrations at IIBS Atrium',
+    category: 'IIBS Campus Life'
   },
   {
-    src: '/assets/banner/banner-campus.jpg',
-    title: 'Modern Academic Infrastructure',
-    category: 'Bengaluru Campus'
+    src: '/assets/iibs-official/campus-event.jpg',
+    title: 'Student Activities & Management Fests',
+    category: 'Nexus & Events'
+  },
+  {
+    src: '/assets/iibs-official/iit-iim-alumni.png',
+    title: 'Mentorship by IIT & IIM Alumni Faculty',
+    category: 'Academic Mentors'
   },
   {
     src: '/assets/banner/banner-graduates.jpg',
-    title: 'Convocation & Career Milestones',
+    title: 'Convocation & Global Career Launches',
     category: 'Graduating Cohorts'
-  },
-  {
-    src: '/assets/banner/topcollege.jpg',
-    title: 'Collaborative Learning Spaces',
-    category: 'Student Experience'
   }
 ];
 
@@ -419,6 +429,7 @@ function SpecializationCard({ item, index, onEnquire }) {
 }
 
 export default function IibsLandingPage() {
+  const navigate = useNavigate();
   const { settings, submitLead } = useSiteData();
   const admissionSession = settings?.admissionCycle || '2027-28';
 
@@ -438,10 +449,10 @@ export default function IibsLandingPage() {
     `Hello MBA Vidya, I want to enquire about IIBS Bengaluru MBA / PGDM Admissions (${admissionSession}).`
   )}`;
 
-  // SEO Meta Management
+  // SEO Meta Management (aligned with official iibs.edu.in)
   useEffect(() => {
     const prevTitle = document.title;
-    document.title = `IIBS Bengaluru — International Institute of Business Studies | MBA & PGDM Admissions ${admissionSession}`;
+    document.title = `IIBS Bengaluru — Rated A+++ B-School | MBA Prime & PGDM Admissions ${admissionSession}`;
     let metaDesc = document.querySelector('meta[name="description"]');
     const prevDesc = metaDesc?.getAttribute('content') || '';
     if (!metaDesc) {
@@ -451,7 +462,7 @@ export default function IibsLandingPage() {
     }
     metaDesc.setAttribute(
       'content',
-      `Apply for IIBS Bengaluru MBA (BCU) & PGDM (AICTE, NBA, AIU Equivalent) Admissions ${admissionSession}. NAAC "A" Grade, ₹62 LPA Highest Package Peak, ₹11.2 LPA Top Average CTC Tier, 250+ Recruiters.`
+      `IIBS Bangalore — Rated A+++ B-School Equivalent to Baby IIMs. NAAC "A" Grade (3.2 CGPA), NBA Accredited, AICTE Approved & AIU Equivalent. ₹58 LPA Highest, ₹11.9 LPA Average CTC, 100% Placement Assistance.`
     );
     window.scrollTo(0, 0);
     return () => {
@@ -530,6 +541,8 @@ export default function IibsLandingPage() {
     } catch {
       // ignore storage errors
     }
+    setModalOpen(false);
+    navigate(`/thank-you?name=${encodeURIComponent(payload.fullName.trim())}&source=iibs`);
   };
 
   return (
@@ -552,16 +565,20 @@ export default function IibsLandingPage() {
                 onClick={() => scrollToSection('hero')}
                 className="flex items-center gap-2.5 text-left cursor-pointer min-w-0"
               >
-                <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#234B91] to-[#477BFF] border border-[#D6B779]/50 flex items-center justify-center text-[#F8F6F0] font-black text-xs tracking-wider shrink-0">
-                  IIBS
+                <span className="w-10 h-10 rounded-lg bg-white p-0.5 border border-[#D6B779]/60 flex items-center justify-center shadow-sm shrink-0 overflow-hidden">
+                  <img
+                    src="/assets/banner/iibs-logo.png"
+                    alt="IIBS Official Logo"
+                    className="w-full h-full object-contain"
+                  />
                 </span>
                 <div className="truncate">
                   <p className="iibs-display text-xs sm:text-sm font-extrabold text-white tracking-tight truncate">
                     IIBS Bengaluru
                   </p>
                   <p className="text-[10px] text-[#D6B779] font-medium tracking-wider uppercase truncate">
-                    <span className="sm:hidden">NAAC “A” • NBA</span>
-                    <span className="hidden sm:inline">NAAC “A” Grade • NBA Accredited</span>
+                    <span className="sm:hidden">NAAC “A” (3.2) • NBA</span>
+                    <span className="hidden sm:inline">NAAC “A” Grade (3.2 CGPA) • NBA Accredited</span>
                   </p>
                 </div>
               </button>
@@ -618,26 +635,26 @@ export default function IibsLandingPage() {
             >
               <Sparkles className="w-3.5 h-3.5 text-[#D6B779] shrink-0" />
               <span className="text-[#D6B779] uppercase tracking-[0.14em] shrink-0">
-                Admissions {admissionSession}
+                Rated A+++ B-School
               </span>
               <span className="text-white/30">•</span>
-              <span className="sm:hidden truncate">NAAC “A” • NBA • AICTE</span>
+              <span className="sm:hidden truncate">NAAC “A” (3.2) • NBA • AICTE</span>
               <span className="hidden sm:inline">
-                NAAC “A” Grade • NBA Accredited • AICTE Approved • AIU MBA Equivalent
+                Equivalent to Baby IIMs • NAAC “A” Grade (3.2 CGPA) • NBA Accredited • AIU MBA Equivalent
               </span>
             </motion.div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-start">
               {/* Left 7 Columns: Headline + Campus Showcase */}
               <div className="lg:col-span-7 space-y-5 sm:space-y-6">
-                <h1 className="iibs-display text-[1.68rem] sm:text-5xl lg:text-[3.3rem] font-extrabold leading-[1.14] sm:leading-[1.08] tracking-tight !text-white">
+                <h1 className="iibs-display text-[1.68rem] sm:text-5xl lg:text-[3.25rem] font-extrabold leading-[1.14] sm:leading-[1.08] tracking-tight !text-white">
                   <CinematicTextReveal
                     lines={[
-                      'International Institute of',
+                      'More Than a Degree.',
                       <span key="gold" className="iibs-serif italic font-semibold text-[#D6B779]">
-                        Business Studies (IIBS)
+                        A Launchpad for Leadership.
                       </span>,
-                      'Bengaluru • MBA & PGDM'
+                      'IIBS Bengaluru • MBA & PGDM'
                     ]}
                   />
                 </h1>
@@ -648,11 +665,11 @@ export default function IibsLandingPage() {
                   transition={{ duration: 0.8, delay: 0.35, ease: PREMIUM_EASE }}
                   className="text-sm sm:text-base text-[#DCE8FF]/88 max-w-2xl leading-relaxed"
                 >
-                  Elevate your management career at Bengaluru’s NAAC “A” Grade &amp; NBA-accredited
-                  business school near Kempegowda International Airport. Choose between{' '}
-                  <strong className="text-white">Bengaluru City University MBA</strong> or{' '}
-                  <strong className="text-white">AICTE-Approved PGDM (AIU MBA Equivalent)</strong>{' '}
-                  with merit scholarships up to <strong className="text-[#D6B779]">₹2.20 Lakhs</strong>.
+                  <span className="text-[#D6B779] font-semibold">Redefining Leading Talents</span>{' '}
+                  — Admissions Open for{' '}
+                  <strong className="text-white">MBA Prime (BCU) &amp; AICTE/NBA PGDM</strong> at
+                  IIBS Bengaluru Airport Campus. Our students start preparing for top global
+                  companies from <strong className="text-[#D6B779]">Day One</strong>.
                 </motion.p>
 
                 {/* Hero Campus Showcase (Unique Images: iibs-banner.png + career-mentorship.jpg) */}
@@ -722,18 +739,18 @@ export default function IibsLandingPage() {
               >
                 <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#234B91]">
                   <BookOpen className="w-4 h-4 text-[#D6B779]" />
-                  01 • Programs &amp; Accreditations
+                  01 • Choose Your Path to Success
                 </span>
                 <h2 className="iibs-display text-3xl sm:text-4xl font-extrabold text-[#101B35] leading-tight">
-                  Two Flagship Pathways to{' '}
+                  Choose Your Path to{' '}
                   <span className="iibs-serif italic font-semibold text-[#234B91]">
-                    Executive Leadership
+                    Success
                   </span>
                 </h2>
                 <p className="text-sm sm:text-base text-[#101B35]/75 max-w-2xl leading-relaxed">
-                  Recognized by <strong>Outlook-ICARE</strong> and <strong>The Times Group</strong>{' '}
-                  among Bengaluru’s leading private B-Schools, IIBS offers clearly structured MBA and
-                  PGDM tracks designed for immediate corporate impact.
+                  Rated <strong>A+++ B-School (Equivalent to Baby IIMs)</strong> with{' '}
+                  <strong>20+ years</strong> of academic excellence, IIBS Bengaluru offers
+                  globally benchmarked PGDM and MBA Prime programs built for corporate leadership.
                 </p>
               </motion.div>
 
@@ -804,32 +821,59 @@ export default function IibsLandingPage() {
               ))}
             </div>
 
-            {/* 4 Institutional Pillars (Compact Horizontal Cards on Phone, 2x2 Tablet, 4-Col Desktop) */}
+            {/* Official 7-Badge Accreditations & Memberships Strip (from iibs.edu.in) */}
+            <div className="mb-12 sm:mb-14">
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#234B91] text-center mb-4">
+                Official Accreditations, Approvals &amp; Global Memberships
+              </p>
+              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 sm:gap-3">
+                {OFFICIAL_ACCREDITATIONS.map((acc, idx) => (
+                  <motion.div
+                    key={acc.code}
+                    initial={{ opacity: 0, y: 14 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ duration: 0.45, delay: idx * 0.04, ease: PREMIUM_EASE }}
+                    className="rounded-xl bg-white border border-[#EDE5D8] hover:border-[#D6B779] px-3 py-3 text-center shadow-xs transition-colors"
+                  >
+                    <p className="iibs-display text-sm sm:text-base font-extrabold text-[#101B35]">
+                      {acc.code}
+                    </p>
+                    <p className="text-[10px] font-bold text-[#234B91] mt-0.5 leading-tight">
+                      {acc.title}
+                    </p>
+                    <p className="text-[9px] text-[#101B35]/60 mt-0.5">{acc.sub}</p>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+
+            {/* 4 Core Pillars (Official iibs.edu.in Learning Experience) */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mb-14 sm:mb-16">
               {[
                 {
                   icon: Award,
-                  badge: 'NAAC “A” Grade',
-                  title: 'National Accreditations',
-                  text: 'AICTE approved, NBA accredited PGDM, UGC recognized & AIU MBA equivalence.'
+                  badge: 'Hands-On Pedagogy',
+                  title: 'Industry-Integrated Learning',
+                  text: 'Live projects, case studies and real corporate tasks from Bengaluru’s top enterprises.'
+                },
+                {
+                  icon: Globe2,
+                  badge: 'Global Exposure',
+                  title: 'International Immersion',
+                  text: 'International tour, immersion and exchange programs across Europe, Dubai & Asia.'
                 },
                 {
                   icon: GraduationCap,
                   badge: 'Mentorship',
-                  title: 'PhD & CXO Faculty',
-                  text: 'Academic scholars paired with visiting corporate leaders from Bengaluru.'
-                },
-                {
-                  icon: Globe2,
-                  badge: 'Global Lens',
-                  title: 'International Exposure',
-                  text: 'Global immersion options, cross-border case studies & multinational tracks.'
+                  title: 'Workshops & Internships',
+                  text: 'Workshops, corporate internships and 1-on-1 mentorship by IIT/IIM alumni & CXOs.'
                 },
                 {
                   icon: Layers,
-                  badge: 'Certifications',
-                  title: 'Value-Added Skills',
-                  text: 'Business Analytics, AI/ML, Six Sigma, Digital Marketing & Financial Modelling.'
+                  badge: 'Career Outcomes',
+                  title: 'Day-One Placement Prep',
+                  text: 'Strong career outcomes powered by training, mentoring and 430+ recruiter connections.'
                 }
               ].map((card, i) => {
                 const Icon = card.icon;
@@ -860,6 +904,47 @@ export default function IibsLandingPage() {
                 );
               })}
             </div>
+
+            {/* Official International Tour & Exchange Program Showcase (from iibs.edu.in) */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.7, ease: PREMIUM_EASE }}
+              className="mb-14 sm:mb-16 rounded-3xl overflow-hidden bg-[#101B35] border border-[#D6B779]/35 shadow-xl"
+            >
+              <div className="px-5 py-4 sm:px-7 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10">
+                <div>
+                  <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#D6B779]">
+                    Global Business Insights
+                  </p>
+                  <h3 className="iibs-display text-lg sm:text-xl font-extrabold !text-white">
+                    International Tour &amp; Exchange Program
+                  </h3>
+                </div>
+                <span className="text-xs font-semibold text-[#DCE8FF]/85">
+                  Italy • Switzerland • Dubai • Singapore • Malaysia • UK
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  setLightboxImg({
+                    src: '/assets/iibs-official/international-tour.jpeg',
+                    title: 'IIBS International Tour & Exchange Program (Italy, Switzerland, Dubai, Singapore, Malaysia, UK)',
+                    category: 'Global Immersion'
+                  })
+                }
+                className="iibs-img-sheen block w-full overflow-hidden cursor-pointer"
+              >
+                <img
+                  src="/assets/iibs-official/international-tour.jpeg"
+                  alt="IIBS International Tour and Exchange Program"
+                  loading="lazy"
+                  className="w-full h-auto object-cover transition-transform duration-700 hover:scale-[1.02]"
+                />
+              </button>
+            </motion.div>
 
             {/* Structured 4-Semester Academic Roadmap */}
             <div id="iibs-roadmap" className="rounded-3xl bg-white border border-[#EDE5D8] p-6 sm:p-8 lg:p-10">
@@ -1006,17 +1091,18 @@ export default function IibsLandingPage() {
             >
               <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#D6B779] mb-2.5">
                 <TrendingUp className="w-4 h-4" />
-                03 • Placements &amp; Career Growth
+                03 • Batch 2024-26 Placed Students &amp; Career Growth
               </span>
               <h2 className="iibs-display text-3xl sm:text-4xl font-extrabold leading-tight !text-white">
-                Measurable Career Acceleration &amp;{' '}
+                Our Students Start Preparing for Top Companies{' '}
                 <span className="iibs-serif italic font-semibold text-[#D6B779]">
-                  Global Placements
+                  From Day One
                 </span>
               </h2>
               <p className="text-sm sm:text-base text-[#DCE8FF]/82 mt-3 leading-relaxed">
-                Dedicated Corporate Relations &amp; Placement Cell connecting IIBS Bengaluru
-                graduates with 250+ leading recruiters across Consulting, BFSI, Technology &amp; FMCG.
+                With 100% placement assistance, 3,000+ placement opportunities, and 430+ recruiting
+                partners across 125+ sectors, IIBS Bengaluru transforms graduates into boardroom-ready
+                leaders.
               </p>
             </motion.div>
 
@@ -1067,10 +1153,38 @@ export default function IibsLandingPage() {
               </div>
             </div>
 
+            {/* Official Batch 2025-27 Placement & Top Recruiter Showcase Banner (from iibs.edu.in) */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.7, ease: PREMIUM_EASE }}
+              className="mb-10 rounded-2xl overflow-hidden border border-[#D6B779]/35 shadow-2xl bg-[#0D1730]"
+            >
+              <button
+                type="button"
+                onClick={() =>
+                  setLightboxImg({
+                    src: '/assets/iibs-official/placement-2025-27.png',
+                    title: 'IIBS Bengaluru Official Top Recruiter Companies & Placement Highlights (₹72 LPA Highest • ₹14.7 LPA Batch Avg)',
+                    category: 'Official Placements'
+                  })
+                }
+                className="iibs-img-sheen block w-full overflow-hidden cursor-pointer"
+              >
+                <img
+                  src="/assets/iibs-official/placement-2025-27.png"
+                  alt="IIBS Top Recruiter Companies — Highest Package ₹72 LPA, Average Package ₹14.7 LPA"
+                  loading="lazy"
+                  className="w-full h-auto object-cover transition-transform duration-700 hover:scale-[1.02]"
+                />
+              </button>
+            </motion.div>
+
             {/* Global Recruiters Marquee */}
             <div className="rounded-2xl bg-white/5 border border-white/10 py-6 overflow-hidden">
               <p className="text-center text-[11px] font-bold uppercase tracking-[0.22em] text-[#D6B779] mb-5">
-                Prominent Global &amp; Fortune 500 Recruiters
+                Our Top Recruiters • 430+ Corporate Partners
               </p>
               <div className="overflow-hidden">
                 <div className="iibs-marquee-track gap-3.5 sm:gap-4 px-4">
@@ -1102,12 +1216,12 @@ export default function IibsLandingPage() {
                 <div>
                   <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#234B91] mb-2">
                     <Sparkles className="w-4 h-4 text-[#D6B779]" />
-                    04 • Campus &amp; Community
+                    04 • Where Learning Meets Experience
                   </span>
                   <h2 className="iibs-display text-3xl sm:text-4xl font-extrabold text-[#101B35]">
-                    Life at{' '}
+                    Discover What’s Happening at{' '}
                     <span className="iibs-serif italic font-semibold text-[#234B91]">
-                      IIBS Bengaluru
+                      IIBS Bengaluru Campus
                     </span>
                   </h2>
                 </div>
@@ -1151,17 +1265,58 @@ export default function IibsLandingPage() {
               </div>
             </div>
 
+            {/* Official Iconic Leaders & Speakers on the IIBS Stage (from iibs.edu.in) */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.7, ease: PREMIUM_EASE }}
+              className="mb-16 sm:mb-20 rounded-3xl overflow-hidden bg-[#101B35] border border-[#D6B779]/35 shadow-xl"
+            >
+              <div className="px-5 py-4 sm:px-7 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10">
+                <div>
+                  <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#D6B779]">
+                    Leadership Conclaves &amp; Guest Speakers
+                  </p>
+                  <h3 className="iibs-display text-lg sm:text-xl font-extrabold !text-white">
+                    Leaders, Legends &amp; Lasting Inspiration Take the IIBS Stage
+                  </h3>
+                </div>
+                <span className="text-xs font-semibold text-[#DCE8FF]/80">
+                  Dr. Kiran Bedi &amp; Distinguished Icons
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  setLightboxImg({
+                    src: '/assets/iibs-official/iconic-leaders.jpeg',
+                    title: 'Leaders, Legends and Lasting Inspiration Take the IIBS Stage',
+                    category: 'IIBS Leadership Stage'
+                  })
+                }
+                className="iibs-img-sheen block w-full overflow-hidden cursor-pointer"
+              >
+                <img
+                  src="/assets/iibs-official/iconic-leaders.jpeg"
+                  alt="Leaders, Legends and Lasting Inspiration Take the IIBS Stage"
+                  loading="lazy"
+                  className="w-full h-auto object-cover transition-transform duration-700 hover:scale-[1.02]"
+                />
+              </button>
+            </motion.div>
+
             {/* Alumni Stories (3 Unique Real Student Portraits) */}
             <div className="mb-16 sm:mb-20">
               <div className="text-center max-w-2xl mx-auto mb-10">
                 <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#234B91] mb-2">
                   <Users className="w-4 h-4 text-[#D6B779]" />
-                  05 • Alumni Voices
+                  05 • Alumni &amp; Student Voices
                 </span>
                 <h2 className="iibs-display text-3xl sm:text-4xl font-extrabold text-[#101B35]">
-                  Hear From{' '}
+                  Real Stories.{' '}
                   <span className="iibs-serif italic font-semibold text-[#234B91]">
-                    IIBS Graduates
+                    Real Impact.
                   </span>
                 </h2>
               </div>
@@ -1248,8 +1403,8 @@ export default function IibsLandingPage() {
                 <div className="rounded-2xl bg-[#F8F6F0] border border-[#EDE5D8] p-4 flex items-start gap-3">
                   <MapPin className="w-4 h-4 text-[#234B91] shrink-0 mt-0.5" />
                   <p className="text-xs text-[#101B35]/80 leading-relaxed">
-                    <strong>Campus Address:</strong> #75, Muthugadahalli, Bangalore North, Jala
-                    Hobli, Near Kempegowda International Airport, Bengaluru – 562157, Karnataka.
+                    <strong>Campus Address:</strong> #75, Bangalore North, Jala Hobli, Begur,
+                    Muthugadahalli, Bengaluru, Karnataka – 562110.
                   </p>
                 </div>
               </div>
@@ -1327,20 +1482,20 @@ export default function IibsLandingPage() {
               <div className="relative z-10 max-w-3xl mx-auto">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-[#D6B779]/40 text-[#D6B779] text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] whitespace-nowrap mb-5">
                   <Building2 className="w-3.5 h-3.5 shrink-0" />
-                  IIBS Bengaluru • Batch {admissionSession}
+                  Admissions Open • MBA Prime &amp; PGDM
                 </span>
 
                 <h2 className="iibs-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight mb-4 !text-white">
-                  Ready to Lead on the{' '}
+                  Ready to Become{' '}
                   <span className="iibs-serif italic font-semibold text-[#D6B779]">
-                    Global Stage?
+                    Future-Ready?
                   </span>
                 </h2>
 
                 <p className="text-sm sm:text-base text-[#DCE8FF]/88 max-w-2xl mx-auto leading-relaxed mb-8">
-                  Reserve your priority counselling session with MBA Vidya for IIBS Bengaluru MBA
-                  &amp; PGDM admissions. Unlock fee structure details, merit scholarship assessment
-                  up to ₹2.20 Lakh, and complimentary GD/PI coaching.
+                  Admissions Open for MBA Prime &amp; PGDM at IIBS Bengaluru. Reserve your priority
+                  counselling slot with MBA Vidya for official fee structure, scholarship slabs up
+                  to ₹2.20 Lakh, and complimentary GD/PI coaching.
                 </p>
 
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
@@ -1373,17 +1528,28 @@ export default function IibsLandingPage() {
         {/* ==================== INSTITUTIONAL FOOTER ==================== */}
         <footer className="bg-[#101B35] text-white/75 border-t border-white/10 pt-10 pb-20 sm:pb-12">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 md:pr-28 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
-            <div>
-              <p className="iibs-display text-sm font-bold text-white">
-                IIBS Bengaluru — International Institute of Business Studies
-              </p>
-              <p className="text-xs text-white/60 mt-1">
-                #75, Muthugadahalli, Near Kempegowda International Airport, Bengaluru – 562157
-              </p>
-              <p className="text-[11px] text-white/45 mt-1">
-                © {CURRENT_YEAR} Official Admission Partner: MBA Vidya (mbavidya.app/iibs) • All
-                Rights Reserved.
-              </p>
+            <div className="flex flex-col sm:flex-row items-center gap-3.5">
+              <span className="w-12 h-12 rounded-xl bg-white p-1 border border-[#D6B779]/50 flex items-center justify-center shrink-0">
+                <img
+                  src="/assets/banner/iibs-logo.png"
+                  alt="IIBS Bengaluru Official Logo"
+                  loading="lazy"
+                  className="w-full h-full object-contain"
+                />
+              </span>
+              <div>
+                <p className="iibs-display text-sm font-bold text-white">
+                  IIBS Bengaluru — International Institute of Business Studies
+                </p>
+                <p className="text-xs text-white/60 mt-1">
+                  #75, Bangalore North, Jala Hobli, Begur, Muthugadahalli, Bengaluru, Karnataka –
+                  562110
+                </p>
+                <p className="text-[11px] text-white/45 mt-1">
+                  © {CURRENT_YEAR} Redefining Leading Talents • Official Admission Partner: MBA
+                  Vidya (mbavidya.app/iibs)
+                </p>
+              </div>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-5 text-xs font-semibold">
               <Link to="/" className="hover:text-[#D6B779] transition-colors">

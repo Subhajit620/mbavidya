@@ -1,0 +1,142 @@
+/* ==========================================================================
+   IQ City United World School of Business (IQ City UWSB), Kolkata
+   Official uwsbkolkata.com Brand Color System:
+     UWSB Leaf Green:   #7CB56C
+     UWSB Forest Green: #038137
+     UWSB Bright Green: #17A43B
+     Charcoal Slate:    #32373C
+     Soft Mint Canvas:  #F5FAF4
+     Pure White:        #FFFFFF
+   Strictly scoped under .iqcity-page
+   ========================================================================== */
+
+.iqcity-page {
+  --iq-leaf: #7CB56C;
+  --iq-forest: #038137;
+  --iq-bright: #17A43B;
+  --iq-charcoal: #32373C;
+  --iq-canvas: #F5FAF4;
+  --iq-white: #FFFFFF;
+  --iq-border: #DCEAD8;
+
+  background-color: var(--iq-canvas);
+  color: var(--iq-charcoal);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: clip;
+}
+
+.iqcity-serif {
+  font-family: 'Lora', Georgia, serif;
+}
+
+.iqcity-display {
+  font-family: 'Manrope', 'Inter', sans-serif;
+}
+
+/* Subtle Botanical Dot Grid */
+.iq-dot-grid {
+  background-image: radial-gradient(rgba(3, 129, 55, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.iq-grid-emerald {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+@keyframes iqKenBurns {
+  0% {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.1) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes iqAmbientFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(2%, -3%, 0) scale(1.06);
+    opacity: 0.65;
+  }
+}
+
+@keyframes iqSweep {
+  0% {
+    transform: translateX(-150%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(250%) skewX(-20deg);
+  }
+}
+
+.iq-ken-burns {
+  animation: iqKenBurns 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.iq-ambient-orb {
+  animation: iqAmbientFloat 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.iq-editorial-card {
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s ease;
+}
+
+.iq-editorial-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 22px 46px -18px rgba(3, 129, 55, 0.18);
+  border-color: rgba(124, 181, 108, 0.75);
+}
+
+.iq-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.iq-sheen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-20deg);
+  pointer-events: none;
+  z-index: 12;
+}
+
+.iq-sheen:hover::after {
+  animation: iqSweep 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iq-ken-burns,
+  .iq-ambient-orb {
+    animation: none !important;
+  }
+
+  .iq-editorial-card:hover {
+    transform: none !important;
+  }
+
+  .iq-sheen:hover::after {
+    animation: none !important;
+  }
+}
