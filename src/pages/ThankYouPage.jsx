@@ -40,7 +40,7 @@ export default function ThankYouPage() {
 
   const fullLeadName = (urlName || storedName).trim();
   const leadFirstName = fullLeadName.split(/\s+/)[0] || '';
-  const admissionCycle = settings?.admissionCycle || '2027-28';
+  const admissionCycle = settings?.admissionCycle || '2027-29';
 
   const sourceConfig = {
     iibs: {

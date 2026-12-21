@@ -431,7 +431,7 @@ function SpecializationCard({ item, index, onEnquire }) {
 export default function IibsLandingPage() {
   const navigate = useNavigate();
   const { settings, submitLead } = useSiteData();
-  const admissionSession = settings?.admissionCycle || '2027-28';
+  const admissionSession = settings?.admissionCycle || '2027-29';
 
   const [activeStage, setActiveStage] = useState('hero');
   const [openFaq, setOpenFaq] = useState(0);

@@ -167,7 +167,7 @@ const IQ_FAQS = [
 export default function IqCityUnitedLandingPage() {
   const navigate = useNavigate();
   const { settings, submitLead } = useSiteData();
-  const admissionSession = settings?.admissionCycle || '2027-28';
+  const admissionSession = settings?.admissionCycle || '2027-29';
 
   const [activeTab, setActiveTab] = useState('pedagogy'); // pedagogy | specializations | campus
   const [selectedProgram, setSelectedProgram] = useState('');

@@ -35,7 +35,7 @@ const EXAM_OPTIONS = [
 ];
 
 export default function IibsLeadForm({
-  admissionSession = '2027-28',
+  admissionSession = '2027-29',
   preselectedProgram = '',
   onSubmitLead,
   sourceForm = 'iibsHeroLeadForm',

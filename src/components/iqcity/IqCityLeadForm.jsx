@@ -34,7 +34,7 @@ const EXAM_OPTIONS = [
 ];
 
 export default function IqCityLeadForm({
-  admissionSession = '2027-28',
+  admissionSession = '2027-29',
   preselectedProgram = '',
   onSubmitLead,
   sourceForm = 'iqcityHeroLeadForm',
