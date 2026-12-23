@@ -9,8 +9,11 @@ import {
   ChevronDown,
   Compass,
   Cpu,
+  GraduationCap,
   HeartPulse,
   Lightbulb,
+  Mail,
+  MapPin,
   MessageCircle,
   Palette,
   Phone,
@@ -18,6 +21,7 @@ import {
   Sparkles,
   Target,
   TrendingUp,
+  User,
   Wrench,
   AlertCircle
 } from 'lucide-react';
@@ -271,14 +275,13 @@ export default function CareerGuidancePage() {
   const [quizAnswers, setQuizAnswers] = useState({});
   const [openFaq, setOpenFaq] = useState(0);
 
-  // Form State
+  // Form State (5-Field IEM Structure)
   const [form, setForm] = useState({
-    studentName: '',
-    phone: '',
-    email: '',
-    city: '',
-    board: 'CBSE',
-    interestedStream: 'Undecided — Need Expert Guidance'
+    fullName: '',
+    emailAddress: '',
+    phoneNumber: '',
+    currentLocation: '',
+    specialization: ''
   });
   const [formError, setFormError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -333,29 +336,33 @@ export default function CareerGuidancePage() {
   };
 
   const handleSelectRecommendation = (streamLabel) => {
-    setForm((p) => ({ ...p, interestedStream: streamLabel }));
+    setForm((p) => ({ ...p, specialization: streamLabel }));
     scrollTo('guidance-form');
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setFormError('');
-    const cleanName = form.studentName.trim();
-    const cleanPhone = form.phone.replace(/\D/g, '');
-    if (cleanName.length < 2 || cleanPhone.length < 10) {
-      setFormError('Please enter student name and a valid 10-digit mobile number.');
+    if (
+      !form.fullName.trim() ||
+      !form.emailAddress.trim() ||
+      !form.phoneNumber.trim() ||
+      !form.currentLocation.trim()
+    ) {
+      setFormError('Please fill all required fields.');
       return;
     }
 
+    const cleanName = form.fullName.trim();
     setSubmitting(true);
     try {
       await submitLead({
         fullName: cleanName,
-        email: form.email.trim(),
-        phone: cleanPhone.slice(-10),
-        location: form.city.trim(),
-        program: `After 10th Career Guidance (${form.board})`,
-        specialization: form.interestedStream,
+        email: form.emailAddress.trim(),
+        phone: form.phoneNumber.trim(),
+        location: form.currentLocation.trim(),
+        program: 'After 10th Career Guidance',
+        specialization: form.specialization.trim(),
         collegeInterest: 'After 10th Stream & Career Guidance',
         sourcePage: '/carrerguidance',
         sourceForm: 'after10thCareerGuidanceForm'
@@ -542,75 +549,135 @@ export default function CareerGuidancePage() {
                 </div>
               </div>
 
-              {/* Right 5 Cols: Visual "4-Milestone Journey" Card */}
-              <div className="lg:col-span-5">
+              {/* Right 5 Cols: 5-Field IEM-Structure Hero Lead Form */}
+              <div id="guidance-form" className="scroll-mt-20 lg:col-span-5">
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, delay: 0.25, ease: EASE }}
-                  className="rounded-3xl bg-white text-[#16213E] p-5 sm:p-7 border border-[#E09F3E]/50 shadow-2xl"
+                  transition={{ duration: 0.75, delay: 0.2, ease: EASE }}
+                  className="rounded-3xl bg-white text-[#16213E] border border-[#E09F3E]/55 shadow-2xl overflow-hidden"
                 >
-                  <div className="flex items-center justify-between gap-2 pb-4 border-b border-[#E8E2D5]">
-                    <div>
-                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#2B59C3]">
-                        The Clarity Blueprint
-                      </p>
-                      <h2 className="cg-display text-lg sm:text-xl font-extrabold text-[#16213E]">
-                        How Your Career Builds After 10th
-                      </h2>
+                  <div className="h-1.5 bg-gradient-to-r from-[#2B59C3] via-[#E09F3E] to-[#16213E]" />
+                  <div className="bg-gradient-to-br from-[#16213E] via-[#1C2C54] to-[#2B59C3] text-white px-4 py-4 sm:px-6 sm:py-5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#E09F3E]/20 border border-[#E09F3E]/40 text-[#E09F3E] text-[10px] font-bold uppercase tracking-[0.14em]">
+                        <Sparkles className="w-3 h-3" />
+                        Class 10 Career Guidance
+                      </span>
+                      <span className="text-[11px] font-semibold text-white/85">
+                        Free 1-on-1 Desk
+                      </span>
                     </div>
-                    <Target className="w-6 h-6 text-[#E09F3E] shrink-0" />
+                    <h2 className="cg-display text-lg sm:text-xl font-extrabold !text-white leading-snug">
+                      Connect With Us — Get Proper Guidance
+                    </h2>
+                    <p className="text-xs text-white/85 mt-0.5">
+                      Speak with a mentor to choose the right stream &amp; career path after 10th.
+                    </p>
                   </div>
 
-                  <div className="space-y-4 py-5">
-                    {[
-                      {
-                        step: '01',
-                        title: 'Right Stream (Class 11–12)',
-                        sub: 'Match your natural strengths — not peer pressure.'
-                      },
-                      {
-                        step: '02',
-                        title: 'Smart Entrance Prep',
-                        sub: 'JEE, NEET, CLAT, IPMAT, CUET, CA or Polytechnic.'
-                      },
-                      {
-                        step: '03',
-                        title: 'High-Impact Graduation',
-                        sub: 'B.Tech, MBBS, BBA, B.Com (Hons), BA LLB or B.Des.'
-                      },
-                      {
-                        step: '04',
-                        title: 'Career Launch & MBA Leadership',
-                        sub: 'Specialize with MBA/PGDM or master your profession.'
-                      }
-                    ].map((m, idx) => (
-                      <div key={m.step} className="flex items-start gap-3.5">
-                        <span
-                          className={`w-8 h-8 rounded-lg font-extrabold text-xs flex items-center justify-center shrink-0 ${
-                            idx === 3
-                              ? 'bg-[#E09F3E] text-[#16213E]'
-                              : 'bg-[#EEF3FF] text-[#2B59C3]'
-                          }`}
-                        >
-                          {m.step}
-                        </span>
-                        <div>
-                          <h3 className="text-sm font-extrabold text-[#16213E]">{m.title}</h3>
-                          <p className="text-xs text-[#16213E]/70 mt-0.5">{m.sub}</p>
-                        </div>
+                  <div className="p-4 sm:p-6 bg-[#FAF8F3]">
+                    {formError && (
+                      <div className="mb-3.5 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold flex items-center gap-2">
+                        <AlertCircle className="w-4 h-4 shrink-0" />
+                        <span>{formError}</span>
                       </div>
-                    ))}
-                  </div>
+                    )}
 
-                  <button
-                    type="button"
-                    onClick={() => scrollTo('guidance-form')}
-                    className="cg-sheen w-full h-11 rounded-xl bg-[#16213E] hover:bg-[#2B59C3] text-white font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
-                  >
-                    <span>Book Free 1-on-1 Stream Counselling</span>
-                    <ArrowRight className="w-4 h-4 text-[#E09F3E]" />
-                  </button>
+                    <form onSubmit={handleSubmit} className="space-y-3" noValidate>
+                      <div className="relative">
+                        <User className="w-4 h-4 text-[#2B59C3]/75 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        <input
+                          name="fullName"
+                          type="text"
+                          autoComplete="name"
+                          placeholder="Full Name *"
+                          value={form.fullName}
+                          onChange={(e) => setForm((p) => ({ ...p, fullName: e.target.value }))}
+                          className="w-full h-12 rounded-xl bg-white pl-10 pr-4 text-base sm:text-sm font-medium text-[#16213E] placeholder:text-[#16213E]/45 border border-[#16213E]/15 focus:border-[#2B59C3] focus:ring-4 focus:ring-[#2B59C3]/15 focus:outline-none transition-all"
+                          required
+                        />
+                      </div>
+
+                      <div className="relative">
+                        <Mail className="w-4 h-4 text-[#2B59C3]/75 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        <input
+                          name="emailAddress"
+                          type="email"
+                          autoComplete="email"
+                          placeholder="Email Address *"
+                          value={form.emailAddress}
+                          onChange={(e) => setForm((p) => ({ ...p, emailAddress: e.target.value }))}
+                          className="w-full h-12 rounded-xl bg-white pl-10 pr-4 text-base sm:text-sm font-medium text-[#16213E] placeholder:text-[#16213E]/45 border border-[#16213E]/15 focus:border-[#2B59C3] focus:ring-4 focus:ring-[#2B59C3]/15 focus:outline-none transition-all"
+                          required
+                        />
+                      </div>
+
+                      <div className="relative">
+                        <Phone className="w-4 h-4 text-[#2B59C3]/75 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        <input
+                          name="phoneNumber"
+                          type="tel"
+                          inputMode="tel"
+                          autoComplete="tel"
+                          placeholder="Phone Number *"
+                          value={form.phoneNumber}
+                          onChange={(e) => setForm((p) => ({ ...p, phoneNumber: e.target.value }))}
+                          className="w-full h-12 rounded-xl bg-white pl-10 pr-4 text-base sm:text-sm font-medium text-[#16213E] placeholder:text-[#16213E]/45 border border-[#16213E]/15 focus:border-[#2B59C3] focus:ring-4 focus:ring-[#2B59C3]/15 focus:outline-none transition-all"
+                          required
+                        />
+                      </div>
+
+                      <div className="relative">
+                        <MapPin className="w-4 h-4 text-[#2B59C3]/75 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        <input
+                          name="currentLocation"
+                          type="text"
+                          autoComplete="address-level2"
+                          placeholder="Current Location *"
+                          value={form.currentLocation}
+                          onChange={(e) =>
+                            setForm((p) => ({ ...p, currentLocation: e.target.value }))
+                          }
+                          className="w-full h-12 rounded-xl bg-white pl-10 pr-4 text-base sm:text-sm font-medium text-[#16213E] placeholder:text-[#16213E]/45 border border-[#16213E]/15 focus:border-[#2B59C3] focus:ring-4 focus:ring-[#2B59C3]/15 focus:outline-none transition-all"
+                          required
+                        />
+                      </div>
+
+                      <div className="relative">
+                        <GraduationCap className="w-4 h-4 text-[#2B59C3]/75 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        <input
+                          name="specialization"
+                          type="text"
+                          placeholder="Choose Stream / Specialization *"
+                          value={form.specialization}
+                          onChange={(e) =>
+                            setForm((p) => ({ ...p, specialization: e.target.value }))
+                          }
+                          className="w-full h-12 rounded-xl bg-white pl-10 pr-4 text-base sm:text-sm font-medium text-[#16213E] placeholder:text-[#16213E]/45 border border-[#16213E]/15 focus:border-[#2B59C3] focus:ring-4 focus:ring-[#2B59C3]/15 focus:outline-none transition-all"
+                          required
+                        />
+                      </div>
+
+                      <button
+                        type="submit"
+                        disabled={submitting}
+                        className="cg-sheen w-full h-12 rounded-xl bg-gradient-to-r from-[#16213E] via-[#2B59C3] to-[#16213E] text-white font-bold text-sm px-5 inline-flex items-center justify-center gap-2 shadow-lg transition-all disabled:opacity-70 cursor-pointer"
+                      >
+                        <span>
+                          {submitting
+                            ? 'Processing...'
+                            : 'Connect With Us — Get Free Guidance'}
+                        </span>
+                        {!submitting && <ArrowRight className="w-4 h-4 text-[#E09F3E]" />}
+                      </button>
+                    </form>
+
+                    <p className="text-[11px] text-[#16213E]/65 mt-3.5 text-center flex items-center justify-center gap-1.5">
+                      <ShieldCheck className="w-3.5 h-3.5 text-[#2B59C3] shrink-0" />
+                      <span>100% Free Class 10 Career Advisory • Parents Welcome</span>
+                    </p>
+                  </div>
                 </motion.div>
               </div>
             </div>
@@ -974,152 +1041,75 @@ export default function CareerGuidancePage() {
               ))}
             </div>
 
-            {/* Free 1-on-1 Career Guidance Form + FAQ */}
-            <div id="guidance-form" className="scroll-mt-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-              {/* Left 6 Cols: Lead Form */}
-              <div className="lg:col-span-6 rounded-3xl bg-white border border-[#E8E2D5] shadow-xl overflow-hidden">
-                <div className="bg-[#16213E] text-white px-4 py-5 sm:px-7">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#E09F3E]/20 border border-[#E09F3E]/40 text-[#E09F3E] text-[10px] font-bold uppercase tracking-[0.14em] mb-2">
-                    Free Class 10 Career Counselling
-                  </span>
-                  <h3 className="cg-display text-lg sm:text-2xl font-extrabold !text-white leading-snug">
-                    Connect With Us — Get Proper Guidance
-                  </h3>
-                  <p className="text-xs text-white/82 mt-1 leading-relaxed">
-                    Speak with an experienced mentor to choose the right stream, subjects &amp;
-                    career path after Class 10th.
-                  </p>
+            {/* 4-Milestone Clarity Blueprint + FAQ */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+              {/* Left 5 Cols: Visual "4-Milestone Journey" Card */}
+              <div className="lg:col-span-5 rounded-3xl bg-white text-[#16213E] p-5 sm:p-7 border border-[#E8E2D5] shadow-xl">
+                <div className="flex items-center justify-between gap-2 pb-4 border-b border-[#E8E2D5]">
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#2B59C3]">
+                      The Clarity Blueprint
+                    </p>
+                    <h3 className="cg-display text-lg sm:text-xl font-extrabold text-[#16213E]">
+                      How Your Career Builds After 10th
+                    </h3>
+                  </div>
+                  <Target className="w-6 h-6 text-[#E09F3E] shrink-0" />
                 </div>
 
-                <form onSubmit={handleSubmit} className="p-4 sm:p-7 space-y-4" noValidate>
-                  <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-wider text-[#16213E]/80 mb-1.5">
-                      Student Full Name <span className="text-[#2B59C3]">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="e.g. Rohan Das"
-                      value={form.studentName}
-                      onChange={(e) => setForm((p) => ({ ...p, studentName: e.target.value }))}
-                      className="w-full h-12 rounded-xl bg-[#FAF8F3] px-4 text-base sm:text-sm font-medium text-[#16213E] border border-[#E8E2D5] focus:border-[#2B59C3] focus:bg-white outline-none"
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#16213E]/80 mb-1.5">
-                        Mobile Number (Student / Parent) <span className="text-[#2B59C3]">*</span>
-                      </label>
-                      <input
-                        type="tel"
-                        inputMode="numeric"
-                        maxLength={10}
-                        placeholder="10-digit number"
-                        value={form.phone}
-                        onChange={(e) =>
-                          setForm((p) => ({
-                            ...p,
-                            phone: e.target.value.replace(/[^\d]/g, '').slice(0, 10)
-                          }))
-                        }
-                        className="w-full h-12 rounded-xl bg-[#FAF8F3] px-4 text-base sm:text-sm font-medium text-[#16213E] border border-[#E8E2D5] focus:border-[#2B59C3] focus:bg-white outline-none"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#16213E]/80 mb-1.5">
-                        Email Address
-                      </label>
-                      <input
-                        type="email"
-                        placeholder="you@example.com"
-                        value={form.email}
-                        onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
-                        className="w-full h-12 rounded-xl bg-[#FAF8F3] px-4 text-base sm:text-sm font-medium text-[#16213E] border border-[#E8E2D5] focus:border-[#2B59C3] focus:bg-white outline-none"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#16213E]/80 mb-1.5">
-                        City / State
-                      </label>
-                      <input
-                        type="text"
-                        placeholder="e.g. Kolkata, Bengaluru"
-                        value={form.city}
-                        onChange={(e) => setForm((p) => ({ ...p, city: e.target.value }))}
-                        className="w-full h-12 rounded-xl bg-[#FAF8F3] px-4 text-base sm:text-sm font-medium text-[#16213E] border border-[#E8E2D5] focus:border-[#2B59C3] focus:bg-white outline-none"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#16213E]/80 mb-1.5">
-                        Class 10th Board
-                      </label>
-                      <select
-                        value={form.board}
-                        onChange={(e) => setForm((p) => ({ ...p, board: e.target.value }))}
-                        className="w-full h-12 rounded-xl bg-[#FAF8F3] px-3.5 text-base sm:text-sm font-semibold text-[#16213E] border border-[#E8E2D5] focus:border-[#2B59C3] focus:bg-white outline-none"
+                <div className="space-y-4 py-5">
+                  {[
+                    {
+                      step: '01',
+                      title: 'Right Stream (Class 11–12)',
+                      sub: 'Match your natural strengths — not peer pressure.'
+                    },
+                    {
+                      step: '02',
+                      title: 'Smart Entrance Prep',
+                      sub: 'JEE, NEET, CLAT, IPMAT, CUET, CA or Polytechnic.'
+                    },
+                    {
+                      step: '03',
+                      title: 'High-Impact Graduation',
+                      sub: 'B.Tech, MBBS, BBA, B.Com (Hons), BA LLB or B.Des.'
+                    },
+                    {
+                      step: '04',
+                      title: 'Career Launch & MBA Leadership',
+                      sub: 'Specialize with MBA/PGDM or master your profession.'
+                    }
+                  ].map((m, idx) => (
+                    <div key={m.step} className="flex items-start gap-3.5">
+                      <span
+                        className={`w-8 h-8 rounded-lg font-extrabold text-xs flex items-center justify-center shrink-0 ${
+                          idx === 3
+                            ? 'bg-[#E09F3E] text-[#16213E]'
+                            : 'bg-[#EEF3FF] text-[#2B59C3]'
+                        }`}
                       >
-                        <option value="CBSE">CBSE</option>
-                        <option value="ICSE">ICSE</option>
-                        <option value="West Bengal / State Board">West Bengal / State Board</option>
-                        <option value="Other">Other</option>
-                      </select>
+                        {m.step}
+                      </span>
+                      <div>
+                        <h4 className="text-sm font-extrabold text-[#16213E]">{m.title}</h4>
+                        <p className="text-xs text-[#16213E]/70 mt-0.5">{m.sub}</p>
+                      </div>
                     </div>
-                  </div>
+                  ))}
+                </div>
 
-                  <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-wider text-[#16213E]/80 mb-1.5">
-                      Interested Stream / Confusion Area
-                    </label>
-                    <select
-                      value={form.interestedStream}
-                      onChange={(e) =>
-                        setForm((p) => ({ ...p, interestedStream: e.target.value }))
-                      }
-                      className="w-full h-12 rounded-xl bg-[#FAF8F3] px-3.5 text-base sm:text-sm font-semibold text-[#16213E] border border-[#E8E2D5] focus:border-[#2B59C3] focus:bg-white outline-none"
-                    >
-                      <option value="Undecided — Need Expert Guidance">
-                        Undecided — Need Expert Guidance
-                      </option>
-                      <option value="Science (PCM)">Science (PCM) — Engineering &amp; Tech</option>
-                      <option value="Science (PCB)">Science (PCB) — Medicine &amp; BioTech</option>
-                      <option value="Commerce">Commerce — CA, Finance &amp; Business</option>
-                      <option value="Arts & Humanities">Arts &amp; Humanities — Law, Design &amp; Civil Services</option>
-                      <option value="Diploma & Skill Track">Diploma &amp; Skill Track — Early Career</option>
-                    </select>
-                  </div>
-
-                  {formError && (
-                    <p className="text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5 flex items-center gap-2">
-                      <AlertCircle className="w-4 h-4 shrink-0" />
-                      <span>{formError}</span>
-                    </p>
-                  )}
-
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="cg-sheen w-full h-12 rounded-xl bg-[#2B59C3] hover:bg-[#1e449c] text-white font-bold text-sm inline-flex items-center justify-center gap-2 shadow-lg transition-colors disabled:opacity-70 cursor-pointer"
-                  >
-                    <span>
-                      {submitting
-                        ? 'Connecting You...'
-                        : 'Connect With Us — Get Free Guidance'}
-                    </span>
-                    <ArrowRight className="w-4 h-4 text-[#E09F3E]" />
-                  </button>
-
-                  <div className="flex items-center justify-center gap-2 text-[11px] text-[#16213E]/65">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#2B59C3]" />
-                    <span>100% Free Academic Advisory • Parents Welcome</span>
-                  </div>
-                </form>
+                <button
+                  type="button"
+                  onClick={() => scrollTo('guidance-form')}
+                  className="cg-sheen w-full h-11 rounded-xl bg-[#16213E] hover:bg-[#2B59C3] text-white font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                >
+                  <span>Connect With Us — Book Free Call</span>
+                  <ArrowRight className="w-4 h-4 text-[#E09F3E]" />
+                </button>
               </div>
 
-              {/* Right 6 Cols: FAQs & WhatsApp Direct */}
-              <div className="lg:col-span-6 space-y-6">
+              {/* Right 7 Cols: FAQs & WhatsApp Direct */}
+              <div className="lg:col-span-7 space-y-6">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#2B59C3] mb-1.5">
                     Parents &amp; Students Ask
