@@ -36,6 +36,7 @@ const STREAMS_AFTER_10TH = [
     id: 'pcm',
     label: 'Science (PCM)',
     shortTag: 'Engineering • Tech • AI',
+    image: '/assets/career-guidance/science-pcm-lab.jpg',
     icon: Cpu,
     accent: '#2B59C3',
     bgSoft: 'bg-[#EEF3FF]',
@@ -69,6 +70,7 @@ const STREAMS_AFTER_10TH = [
     id: 'pcb',
     label: 'Science (PCB)',
     shortTag: 'Medicine • BioTech • Health',
+    image: '/assets/career-guidance/medical-pcb-study.jpg',
     icon: HeartPulse,
     accent: '#1F7A6E',
     bgSoft: 'bg-[#EAF6F3]',
@@ -102,6 +104,7 @@ const STREAMS_AFTER_10TH = [
     id: 'commerce',
     label: 'Commerce',
     shortTag: 'Finance • Business • CA',
+    image: '/assets/career-guidance/commerce-study.jpg',
     icon: Calculator,
     accent: '#C57B1C',
     bgSoft: 'bg-[#FFF5E6]',
@@ -135,6 +138,7 @@ const STREAMS_AFTER_10TH = [
     id: 'arts',
     label: 'Arts & Humanities',
     shortTag: 'Law • Design • Civil Services',
+    image: '/assets/career-guidance/arts-humanities-study.jpg',
     icon: Palette,
     accent: '#7C3AED',
     bgSoft: 'bg-[#F3EEFF]',
@@ -168,6 +172,7 @@ const STREAMS_AFTER_10TH = [
     id: 'vocational',
     label: 'Diploma & Skill Track',
     shortTag: 'Polytechnic • Early Career',
+    image: '/assets/career-guidance/vocational-coding-study.jpg',
     icon: Wrench,
     accent: '#0F766E',
     bgSoft: 'bg-[#E9F7F6]',
@@ -364,7 +369,7 @@ export default function CareerGuidancePage() {
         program: 'After 10th Career Guidance',
         specialization: form.specialization.trim(),
         collegeInterest: 'After 10th Stream & Career Guidance',
-        sourcePage: '/carrerguidance',
+        sourcePage: '/Careerguidance',
         sourceForm: 'after10thCareerGuidanceForm'
       });
       try {
@@ -372,7 +377,7 @@ export default function CareerGuidancePage() {
       } catch {
         // ignore storage errors
       }
-      navigate(`/thank-you?name=${encodeURIComponent(cleanName)}&source=carrerguidance`);
+      navigate(`/thank-you?name=${encodeURIComponent(cleanName)}&source=Careerguidance`);
     } catch (err) {
       setFormError(err?.message || 'Unable to submit right now. Please try again.');
     } finally {
@@ -457,7 +462,16 @@ export default function CareerGuidancePage() {
           id="cg-hero"
           className="relative bg-[#16213E] text-white pt-8 pb-14 sm:pt-14 sm:pb-20 overflow-hidden"
         >
-          <div className="cg-grid-dark absolute inset-0 opacity-70 pointer-events-none" />
+          <div className="pointer-events-none absolute inset-0 overflow-hidden">
+            <img
+              src="/assets/career-guidance/hero-study-library.jpg"
+              alt=""
+              aria-hidden="true"
+              className="w-full h-full object-cover object-center opacity-22"
+            />
+            <div className="absolute inset-0 bg-gradient-to-br from-[#16213E]/95 via-[#16213E]/88 to-[#233B73]/80" />
+          </div>
+          <div className="cg-grid-dark absolute inset-0 opacity-60 pointer-events-none" />
           <div
             className="pointer-events-none absolute -top-24 -right-24 w-[32rem] h-[32rem] rounded-full blur-3xl opacity-45"
             style={{
@@ -649,7 +663,7 @@ export default function CareerGuidancePage() {
                         <input
                           name="specialization"
                           type="text"
-                          placeholder="Choose Stream / Specialization *"
+                          placeholder="Choose Stream / Interest *"
                           value={form.specialization}
                           onChange={(e) =>
                             setForm((p) => ({ ...p, specialization: e.target.value }))
@@ -705,39 +719,61 @@ export default function CareerGuidancePage() {
               </button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {[
-                {
-                  step: 'Step 01',
-                  title: 'Share Your Interests & Class 10 Goals',
-                  desc: 'Tell us which subjects you enjoy, your board, and any confusion you or your parents have.'
-                },
-                {
-                  step: 'Step 02',
-                  title: '1-on-1 Stream & Subject Counselling',
-                  desc: 'Our career mentor compares Science, Commerce, Humanities & Diploma options matched to your strengths.'
-                },
-                {
-                  step: 'Step 03',
-                  title: 'Get a Clear 5-Year Career Roadmap',
-                  desc: 'Walk away with exact Class 11–12 subjects, entrance exams, top colleges & future career paths.'
-                }
-              ].map((item) => (
-                <div
-                  key={item.step}
-                  className="rounded-2xl bg-[#FAF8F3] border border-[#E8E2D5] p-4 sm:p-5 flex items-start gap-3.5"
-                >
-                  <span className="px-2.5 py-1 rounded-lg bg-[#16213E] text-[#E09F3E] text-[10px] font-extrabold uppercase tracking-wider shrink-0">
-                    {item.step}
-                  </span>
-                  <div>
-                    <h3 className="cg-display text-sm sm:text-base font-extrabold text-[#16213E]">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs text-[#16213E]/72 mt-1 leading-relaxed">{item.desc}</p>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <div className="lg:col-span-4 rounded-2xl overflow-hidden border border-[#E8E2D5] shadow-md bg-[#16213E]">
+                <div className="relative aspect-[16/10] overflow-hidden">
+                  <img
+                    src="/assets/career-guidance/mentorship-guidance.jpg"
+                    alt="1-on-1 Career Mentorship for Class 10 Students"
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#16213E]/85 via-transparent to-transparent" />
+                  <div className="absolute bottom-3 left-3.5 right-3.5">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#E09F3E]">
+                      Parent &amp; Student Friendly
+                    </p>
+                    <p className="text-xs sm:text-sm font-bold text-white">
+                      Personal 1-on-1 Stream Advisory
+                    </p>
                   </div>
                 </div>
-              ))}
+              </div>
+
+              <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+                {[
+                  {
+                    step: 'Step 01',
+                    title: 'Share Your Interests & Class 10 Goals',
+                    desc: 'Tell us which subjects you enjoy, your board, and any confusion you or your parents have.'
+                  },
+                  {
+                    step: 'Step 02',
+                    title: '1-on-1 Stream & Subject Counselling',
+                    desc: 'Our career mentor compares Science, Commerce, Humanities & Diploma options matched to your strengths.'
+                  },
+                  {
+                    step: 'Step 03',
+                    title: 'Get a Clear 5-Year Career Roadmap',
+                    desc: 'Walk away with exact Class 11–12 subjects, entrance exams, top colleges & future career paths.'
+                  }
+                ].map((item) => (
+                  <div
+                    key={item.step}
+                    className="rounded-2xl bg-[#FAF8F3] border border-[#E8E2D5] p-4 sm:p-5 flex flex-col justify-between"
+                  >
+                    <div>
+                      <span className="inline-block px-2.5 py-1 rounded-lg bg-[#16213E] text-[#E09F3E] text-[10px] font-extrabold uppercase tracking-wider mb-2.5">
+                        {item.step}
+                      </span>
+                      <h3 className="cg-display text-sm sm:text-base font-extrabold text-[#16213E]">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs text-[#16213E]/72 mt-1.5 leading-relaxed">{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
@@ -802,20 +838,35 @@ export default function CareerGuidancePage() {
                 transition={{ duration: 0.35, ease: EASE }}
                 className="rounded-3xl bg-white border border-[#E8E2D5] p-5 sm:p-8 lg:p-10 shadow-xl"
               >
-                {/* Stream Summary Header */}
+                {/* Stream Summary Header with Real Visual */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-7 border-b border-[#E8E2D5] items-center">
-                  <div className="lg:col-span-7 space-y-2.5">
+                  <div className="lg:col-span-4 rounded-2xl overflow-hidden border border-[#E8E2D5] bg-[#16213E]">
+                    <div className="relative aspect-[16/10] overflow-hidden">
+                      <img
+                        src={activeStream.image}
+                        alt={`${activeStream.label} Career Path`}
+                        loading="lazy"
+                        className="w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#16213E]/80 via-transparent to-transparent" />
+                      <span className="absolute bottom-2.5 left-3 px-2.5 py-0.5 rounded-full bg-[#E09F3E] text-[#16213E] text-[10px] font-extrabold uppercase tracking-wider">
+                        {activeStream.label}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-8 space-y-3">
                     <div className="flex items-center gap-3">
                       <span
-                        className={`w-12 h-12 rounded-2xl ${activeStream.bgSoft} flex items-center justify-center shrink-0`}
+                        className={`w-11 h-11 rounded-2xl ${activeStream.bgSoft} flex items-center justify-center shrink-0`}
                       >
-                        <ActiveIcon className="w-6 h-6" style={{ color: activeStream.accent }} />
+                        <ActiveIcon className="w-5 h-5" style={{ color: activeStream.accent }} />
                       </span>
                       <div>
                         <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#2B59C3]">
                           {activeStream.shortTag}
                         </p>
-                        <h3 className="cg-display text-2xl sm:text-3xl font-extrabold text-[#16213E]">
+                        <h3 className="cg-display text-xl sm:text-3xl font-extrabold text-[#16213E]">
                           {activeStream.label} Career Path
                         </h3>
                       </div>
@@ -823,15 +874,14 @@ export default function CareerGuidancePage() {
                     <p className="text-sm text-[#16213E]/78 leading-relaxed">
                       <strong>Best Suited For:</strong> {activeStream.idealFor}
                     </p>
-                  </div>
-
-                  <div className="lg:col-span-5 rounded-2xl bg-[#FAF8F3] border border-[#E8E2D5] p-4">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#E09F3E] mb-1">
-                      Core Class 11–12 Subjects
-                    </p>
-                    <p className="text-xs sm:text-sm font-semibold text-[#16213E] leading-relaxed">
-                      {activeStream.subjects}
-                    </p>
+                    <div className="rounded-xl bg-[#FAF8F3] border border-[#E8E2D5] p-3.5">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#E09F3E] mb-1">
+                        Core Class 11–12 Subjects
+                      </p>
+                      <p className="text-xs sm:text-sm font-semibold text-[#16213E] leading-relaxed">
+                        {activeStream.subjects}
+                      </p>
+                    </div>
                   </div>
                 </div>
 
@@ -1044,20 +1094,30 @@ export default function CareerGuidancePage() {
             {/* 4-Milestone Clarity Blueprint + FAQ */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
               {/* Left 5 Cols: Visual "4-Milestone Journey" Card */}
-              <div className="lg:col-span-5 rounded-3xl bg-white text-[#16213E] p-5 sm:p-7 border border-[#E8E2D5] shadow-xl">
-                <div className="flex items-center justify-between gap-2 pb-4 border-b border-[#E8E2D5]">
-                  <div>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#2B59C3]">
-                      The Clarity Blueprint
-                    </p>
-                    <h3 className="cg-display text-lg sm:text-xl font-extrabold text-[#16213E]">
-                      How Your Career Builds After 10th
-                    </h3>
+              <div className="lg:col-span-5 rounded-3xl bg-white text-[#16213E] border border-[#E8E2D5] shadow-xl overflow-hidden">
+                <div className="relative h-40 sm:h-44 overflow-hidden bg-[#16213E]">
+                  <img
+                    src="/assets/career-guidance/aspiring-campus-life.jpg"
+                    alt="Student walking toward future campus and career goals"
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#16213E]/90 via-[#16213E]/25 to-transparent" />
+                  <div className="absolute bottom-3.5 left-5 right-5 flex items-end justify-between gap-2">
+                    <div>
+                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#E09F3E]">
+                        The Clarity Blueprint
+                      </p>
+                      <h3 className="cg-display text-lg sm:text-xl font-extrabold !text-white">
+                        How Your Career Builds After 10th
+                      </h3>
+                    </div>
+                    <Target className="w-5 h-5 text-[#E09F3E] shrink-0" />
                   </div>
-                  <Target className="w-6 h-6 text-[#E09F3E] shrink-0" />
                 </div>
 
-                <div className="space-y-4 py-5">
+                <div className="p-5 sm:p-7">
+                  <div className="space-y-4 pb-5">
                   {[
                     {
                       step: '01',
@@ -1098,14 +1158,15 @@ export default function CareerGuidancePage() {
                   ))}
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => scrollTo('guidance-form')}
-                  className="cg-sheen w-full h-11 rounded-xl bg-[#16213E] hover:bg-[#2B59C3] text-white font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
-                >
-                  <span>Connect With Us — Book Free Call</span>
-                  <ArrowRight className="w-4 h-4 text-[#E09F3E]" />
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => scrollTo('guidance-form')}
+                    className="cg-sheen w-full h-11 rounded-xl bg-[#16213E] hover:bg-[#2B59C3] text-white font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  >
+                    <span>Connect With Us — Book Free Call</span>
+                    <ArrowRight className="w-4 h-4 text-[#E09F3E]" />
+                  </button>
+                </div>
               </div>
 
               {/* Right 7 Cols: FAQs & WhatsApp Direct */}
@@ -1191,7 +1252,7 @@ export default function CareerGuidancePage() {
                 MBA Vidya — After 10th Career Guidance &amp; Stream Compass
               </p>
               <p className="text-[11px] text-white/50 mt-1">
-                © {CURRENT_YEAR} MBA Vidya Academic Advisory (mbavidya.app/carrerguidance) • All
+                © {CURRENT_YEAR} MBA Vidya Academic Advisory (mbavidya.app/Careerguidance) • All
                 Rights Reserved.
               </p>
             </div>

@@ -41,8 +41,10 @@ function AppShell() {
         <Route path="/iibs/" element={<IibsLandingPage />} />
         <Route path="/iqcity-united" element={<IqCityUnitedLandingPage />} />
         <Route path="/iqcity-united/" element={<IqCityUnitedLandingPage />} />
-        <Route path="/carrerguidance" element={<CareerGuidancePage />} />
-        <Route path="/carrerguidance/" element={<CareerGuidancePage />} />
+        <Route path="/Careerguidance" element={<CareerGuidancePage />} />
+        <Route path="/Careerguidance/" element={<CareerGuidancePage />} />
+        <Route path="/carrerguidance" element={<Navigate to="/Careerguidance" replace />} />
+        <Route path="/carrerguidance/" element={<Navigate to="/Careerguidance" replace />} />
         <Route path="/counsellor-application" element={<CounsellorApplicationPage />} />
         <Route path="/counsellor-application/" element={<CounsellorApplicationPage />} />
         <Route path="/thank-you" element={<ThankYouPage />} />

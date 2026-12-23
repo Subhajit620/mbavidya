@@ -67,8 +67,8 @@ export default function ThankYouPage() {
       whatsappNum: whatsappClean || '919051772900',
       phoneDisplay: settings?.primaryPhone || '+91 90517 72900'
     },
-    carrerguidance: {
-      returnPath: '/carrerguidance',
+    careerguidance: {
+      returnPath: '/Careerguidance',
       returnLabel: 'Career Guidance',
       programTitle: `After 10th Stream & Career Guidance (${admissionCycle})`,
       stats: [
