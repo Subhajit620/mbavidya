@@ -1,0 +1,101 @@
+/* ==========================================================================
+   After 10th Career Guidance Portal (/carrerguidance)
+   Strictly scoped under .career-guidance-page (zero impact on existing pages)
+   Palette:
+     Deep Indigo:  #16213E
+     Royal Cobalt: #2B59C3
+     Warm Amber:   #E09F3E
+     Sage Teal:    #1F7A6E
+     Warm Cream:   #FAF8F3
+     Pure White:   #FFFFFF
+   ========================================================================== */
+
+.career-guidance-page {
+  --cg-indigo: #16213E;
+  --cg-cobalt: #2B59C3;
+  --cg-amber: #E09F3E;
+  --cg-teal: #1F7A6E;
+  --cg-cream: #FAF8F3;
+  --cg-border: #E8E2D5;
+
+  background-color: var(--cg-cream);
+  color: var(--cg-indigo);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: clip;
+}
+
+.cg-serif {
+  font-family: 'Lora', Georgia, serif;
+}
+
+.cg-display {
+  font-family: 'Manrope', 'Inter', sans-serif;
+}
+
+.cg-dot-bg {
+  background-image: radial-gradient(rgba(43, 89, 195, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.cg-grid-dark {
+  background-image: linear-gradient(rgba(224, 159, 62, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(224, 159, 62, 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.cg-card {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+}
+
+.cg-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 42px -18px rgba(22, 33, 62, 0.16);
+}
+
+@keyframes cgShimmer {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+.cg-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.cg-sheen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-20deg);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.cg-sheen:hover::after {
+  animation: cgShimmer 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cg-card:hover {
+    transform: none !important;
+  }
+
+  .cg-sheen:hover::after {
+    animation: none !important;
+  }
+}

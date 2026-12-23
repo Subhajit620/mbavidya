@@ -67,6 +67,18 @@ export default function ThankYouPage() {
       whatsappNum: whatsappClean || '919051772900',
       phoneDisplay: settings?.primaryPhone || '+91 90517 72900'
     },
+    carrerguidance: {
+      returnPath: '/carrerguidance',
+      returnLabel: 'Career Guidance',
+      programTitle: `After 10th Stream & Career Guidance (${admissionCycle})`,
+      stats: [
+        { value: '5 Streams', label: 'Complete Roadmaps' },
+        { value: '1-on-1', label: 'Expert Mentorship' },
+        { value: '100% Free', label: 'Academic Advisory' }
+      ],
+      whatsappNum: whatsappClean || '919051772900',
+      phoneDisplay: settings?.primaryPhone || '+91 90517 72900'
+    },
     iem: {
       returnPath: '/iem',
       returnLabel: 'IEM Page',

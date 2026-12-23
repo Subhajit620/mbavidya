@@ -7,6 +7,7 @@ import BibsLandingPage from './pages/BibsLandingPage';
 import EiilmLandingPage from './pages/EiilmLandingPage';
 import IibsLandingPage from './pages/IibsLandingPage';
 import IqCityUnitedLandingPage from './pages/IqCityUnitedLandingPage';
+import CareerGuidancePage from './pages/CareerGuidancePage';
 import CounsellorApplicationPage from './pages/CounsellorApplicationPage';
 import ThankYouPage from './pages/ThankYouPage';
 import AdminDashboard from './pages/AdminDashboard';
@@ -40,6 +41,8 @@ function AppShell() {
         <Route path="/iibs/" element={<IibsLandingPage />} />
         <Route path="/iqcity-united" element={<IqCityUnitedLandingPage />} />
         <Route path="/iqcity-united/" element={<IqCityUnitedLandingPage />} />
+        <Route path="/carrerguidance" element={<CareerGuidancePage />} />
+        <Route path="/carrerguidance/" element={<CareerGuidancePage />} />
         <Route path="/counsellor-application" element={<CounsellorApplicationPage />} />
         <Route path="/counsellor-application/" element={<CounsellorApplicationPage />} />
         <Route path="/thank-you" element={<ThankYouPage />} />

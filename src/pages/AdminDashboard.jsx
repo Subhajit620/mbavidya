@@ -278,7 +278,6 @@ export default function AdminDashboard() {
             <Link to="/" className="text-slate-600 hover:text-black font-semibold flex items-center gap-1">
               <ArrowLeft className="w-3.5 h-3.5" /> Back to Site
             </Link>
-            <span className="text-[10px] font-sans text-slate-400">Default: admin / mbavidya2026</span>
           </div>
         </div>
       </div>
